@@ -1,42 +1,45 @@
 # Bucket Manager
 
-Frontend para o [bucket-gateway](../Bucket-Model): um "manager de database" para as
-coleções expostas pelo gateway. Conecta informando a URL do gateway, a Blip Key
-(`Authorization`) e o `X-Organization-Id`, e permite listar, filtrar, criar,
-editar e apagar registros.
+Frontend for the [bucket-gateway](https://github.com/wellrcosta/bucket-manager):
+a "database manager" for the collections exposed by the gateway. You connect by
+providing the gateway URL, the Blip Key (`Authorization`) and the
+`X-Organization-Id`, and it lets you list, filter, create, edit and delete
+records.
 
 ## Stack
 
-React + Vite + TypeScript, TanStack Query (dados/cache) e TanStack Table
-(grade), Tailwind v4 com componentes estilo shadcn/8-bit, e Tauri para empacotar
-como app desktop.
+React + Vite + TypeScript, TanStack Query (data/cache) and TanStack Table
+(grid), Tailwind v4 with shadcn/8-bit style components, and Tauri to package it
+as a desktop app.
 
-## Como funciona
+## How it works
 
-- A **Blip Key é sensível** e fica só em `sessionStorage` (some ao fechar a aba),
-  nunca em `localStorage`.
-- O gateway **não tem endpoint para listar coleções**, então você digita o nome
-  da coleção; as usadas na sessão ficam em "Recentes". (Se um `GET /collections`
-  for adicionado ao gateway, dá para trocar por uma árvore de coleções.)
-- Filtro usa o query param do gateway: igualdade exata em um campo top-level.
-- Editor mostra o JSON cru: **PUT** troca o registro inteiro, **PATCH** faz merge.
+- The **Blip Key is sensitive** and lives only in `sessionStorage` (gone when
+  the tab closes), never in `localStorage`.
+- The gateway **has no endpoint to list collections**, so you type the
+  collection name; the ones used during the session stay under "Recent". (If a
+  `GET /collections` is added to the gateway, this can be swapped for a
+  collection tree.)
+- Filtering uses the gateway query param: exact match on a top-level field.
+- The editor shows the raw JSON: **PUT** replaces the whole record, **PATCH**
+  merges.
 
-## Rodar (web)
+## Run (web)
 
 ```bash
 pnpm install
 pnpm dev      # http://localhost:5173
 ```
 
-O gateway precisa estar no ar com CORS liberado (já adicionado). Suba Redis +
-gateway conforme o README do Bucket-Model.
+The gateway must be up with CORS enabled (already added). Bring up Redis +
+gateway as described in the gateway README.
 
-## Rodar (desktop, Tauri)
+## Run (desktop, Tauri)
 
-Precisa de **Rust** instalado (https://rustup.rs) e as libs de sistema do Tauri
-(webkit2gtk etc. no Linux).
+Requires **Rust** installed (https://rustup.rs) and the Tauri system libraries
+(webkit2gtk etc. on Linux).
 
 ```bash
 pnpm desktop         # dev
-pnpm desktop:build   # empacota (Windows/Linux/macOS na plataforma atual)
+pnpm desktop:build   # package (Windows/Linux/macOS on the current platform)
 ```

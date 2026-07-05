@@ -48,7 +48,7 @@ export function ConnectionForm({ onConnected }: { onConnected: (c: Connection) =
               <Lock className="size-6" />
             </span>
             <CardTitle className="text-lg">Bucket Manager</CardTitle>
-            <CardDescription>Conecte a um bucket-gateway e crie seu cofre de keys.</CardDescription>
+            <CardDescription>Connect to a bucket-gateway and create your key vault.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-1.5">
@@ -58,26 +58,26 @@ export function ConnectionForm({ onConnected }: { onConnected: (c: Connection) =
             {urlReady && (
               <>
                 <div className="space-y-1.5">
-                  <Label htmlFor="alias">Nome da key</Label>
-                  <Input id="alias" autoFocus value={alias} onChange={(e) => setAlias(e.target.value)} placeholder="ex: produção" />
+                  <Label htmlFor="alias">Key name</Label>
+                  <Input id="alias" autoFocus value={alias} onChange={(e) => setAlias(e.target.value)} placeholder="e.g. production" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="auth">Authorization (Blip Key)</Label>
                   <Input id="auth" type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Key abc123..." />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="pass">Senha do cofre</Label>
-                  <Input id="pass" type="password" value={passphrase} onChange={(e) => setPassphrase(e.target.value)} placeholder="usada pra cifrar as keys" />
+                  <Label htmlFor="pass">Vault passphrase</Label>
+                  <Input id="pass" type="password" value={passphrase} onChange={(e) => setPassphrase(e.target.value)} placeholder="used to encrypt your keys" />
                 </div>
               </>
             )}
             {connect.isError && (
-              <p className="text-sm text-destructive">Falha ao conectar: {(connect.error as Error).message}</p>
+              <p className="text-sm text-destructive">Failed to connect: {(connect.error as Error).message}</p>
             )}
           </CardContent>
           <CardFooter className="flex-col gap-4">
             <Button type="submit" className="w-full" disabled={!canSubmit}>
-              {connect.isPending ? "Conectando..." : "Conectar"}
+              {connect.isPending ? "Connecting..." : "Connect"}
             </Button>
             <div className="flex items-center justify-center gap-1.5 border-t pt-4 text-xs text-muted-foreground">
               <ShieldCheck className="size-3.5" />

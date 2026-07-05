@@ -31,25 +31,25 @@ function UnlockScreen({ onUnlocked, onForget }: { onUnlocked: (c: Connection) =>
             <span className="mb-2 flex size-12 items-center justify-center rounded-full bg-secondary text-primary ring-4 ring-muted">
               <Lock className="size-6" />
             </span>
-            <CardTitle className="text-lg">Desbloquear cofre</CardTitle>
+            <CardTitle className="text-lg">Unlock vault</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="space-y-1.5">
-              <Label htmlFor="pass">Senha do cofre</Label>
+              <Label htmlFor="pass">Vault passphrase</Label>
               <Input id="pass" type="password" autoFocus value={passphrase} onChange={(e) => setPassphrase(e.target.value)} />
             </div>
-            {open.isError && <p className="text-sm text-destructive">Senha incorreta.</p>}
+            {open.isError && <p className="text-sm text-destructive">Wrong passphrase.</p>}
             <button
               type="button"
               onClick={onForget}
               className="text-xs text-muted-foreground underline hover:text-destructive"
             >
-              Esquecer cofre e recomeçar
+              Forget vault and start over
             </button>
           </CardContent>
           <CardFooter>
             <Button type="submit" className="w-full" disabled={!passphrase || open.isPending}>
-              {open.isPending ? "Abrindo..." : "Desbloquear"}
+              {open.isPending ? "Opening..." : "Unlock"}
             </Button>
           </CardFooter>
         </Card>
@@ -68,7 +68,7 @@ export default function App() {
         onUnlocked={setConn}
         onForget={() => {
           clearVault()
-          refresh() // re-render → hasVault() agora false → mostra ConnectionForm
+          refresh() // re-render → hasVault() now false → shows ConnectionForm
         }}
       />
     ) : (

@@ -44,7 +44,7 @@ export function RecordEditor({ conn, collection, record, onClose }: Props) {
     mutationFn: async (action: "create" | "replace" | "patch" | "delete") => {
       if (action === "delete") return deleteRecord(conn, collection, id!)
       const body = parse()
-      if (body === null) throw new Error("JSON inválido")
+      if (body === null) throw new Error("Invalid JSON")
       if (action === "create") return createRecord(conn, collection, body)
       if (action === "replace") return replaceRecord(conn, collection, id!, body)
       return patchRecord(conn, collection, id!, body)
@@ -59,7 +59,7 @@ export function RecordEditor({ conn, collection, record, onClose }: Props) {
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>{isEdit ? "Editar registro" : "Novo registro"}</DialogTitle>
+          <DialogTitle>{isEdit ? "Edit record" : "New record"}</DialogTitle>
         </DialogHeader>
 
         <p className="font-mono text-xs text-muted-foreground">
@@ -77,13 +77,13 @@ export function RecordEditor({ conn, collection, record, onClose }: Props) {
             rows={16}
             className="resize-y font-mono text-sm"
           />
-          {jsonError && <p className="text-xs text-destructive">JSON inválido: {jsonError}</p>}
+          {jsonError && <p className="text-xs text-destructive">Invalid JSON: {jsonError}</p>}
           {mut.isError && <p className="text-xs text-destructive">{(mut.error as Error).message}</p>}
         </div>
 
         <DialogFooter className="flex-wrap gap-2">
           <Button type="button" variant="ghost" size="sm" onClick={onClose}>
-            Cancelar
+            Cancel
           </Button>
           {isEdit ? (
             <>
@@ -93,21 +93,21 @@ export function RecordEditor({ conn, collection, record, onClose }: Props) {
                 size="sm"
                 disabled={mut.isPending}
                 onClick={() => {
-                  if (confirm(`Deletar ${collection}/${id}?`)) mut.mutate("delete")
+                  if (confirm(`Delete ${collection}/${id}?`)) mut.mutate("delete")
                 }}
               >
-                Deletar
+                Delete
               </Button>
               <Button type="button" variant="secondary" size="sm" disabled={mut.isPending} onClick={() => mut.mutate("patch")}>
                 Merge (PATCH)
               </Button>
               <Button type="button" size="sm" disabled={mut.isPending} onClick={() => mut.mutate("replace")}>
-                Salvar (PUT)
+                Save (PUT)
               </Button>
             </>
           ) : (
             <Button type="button" size="sm" disabled={mut.isPending} onClick={() => mut.mutate("create")}>
-              Criar (POST)
+              Create (POST)
             </Button>
           )}
         </DialogFooter>

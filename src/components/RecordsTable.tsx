@@ -62,8 +62,8 @@ function ColumnFilter({ column }: { column: Column<BucketRecord, unknown> }) {
     <input
       value={value}
       onChange={(e) => column.setFilterValue(e.target.value)}
-      placeholder="filtrar…"
-      aria-label={`Filtrar coluna ${column.id}`}
+      placeholder="filter…"
+      aria-label={`Filter column ${column.id}`}
       className="mb-1.5 mt-1 w-full rounded border border-transparent bg-transparent px-1 py-0.5 text-xs font-normal outline-none transition-colors placeholder:text-muted-foreground/50 hover:border-input focus-visible:border-ring focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-ring/50"
     />
   )
@@ -81,14 +81,14 @@ function RowActions({
       <button
         onClick={(e) => { e.stopPropagation(); onEdit() }}
         className="rounded p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-        title="Editar"
+        title="Edit"
       >
         <Pencil className="size-4" />
       </button>
       <button
         onClick={(e) => { e.stopPropagation(); onDelete() }}
         className="rounded p-1 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-        title="Deletar"
+        title="Delete"
       >
         <Trash2 className="size-4" />
       </button>
@@ -143,8 +143,8 @@ export function RecordsTable({
   if (records.length === 0) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-1 p-8 text-center">
-        <p className="text-sm font-medium">Coleção vazia</p>
-        <p className="text-sm text-muted-foreground">Crie o primeiro registro com o botão “Novo”.</p>
+        <p className="text-sm font-medium">Empty collection</p>
+        <p className="text-sm text-muted-foreground">Create the first record with the “New” button.</p>
       </div>
     )
   }
@@ -172,7 +172,7 @@ export function RecordsTable({
         {rows.length === 0 && (
           <TableRow>
             <TableCell colSpan={columns.length} className="h-20 text-center font-sans text-sm text-muted-foreground">
-              Nenhum registro corresponde aos filtros.
+              No records match the filters.
             </TableCell>
           </TableRow>
         )}

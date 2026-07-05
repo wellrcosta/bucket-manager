@@ -68,7 +68,7 @@ async function persist(passphrase: string, vault: Vault) {
 // Wrong passphrase throws (AES-GCM auth tag fails to verify).
 export async function unlock(passphrase: string) {
   const raw = localStorage.getItem(VAULT_KEY)
-  if (!raw) throw new Error("Nenhum cofre salvo")
+  if (!raw) throw new Error("No vault saved")
   const { salt, iv, data } = JSON.parse(raw)
   const key = await deriveKey(passphrase, fromB64(salt))
   const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(iv) }, key, fromB64(data))

@@ -98,7 +98,7 @@ function Sidebar({
   onCta: () => void
   onDisconnect: () => void
 }) {
-  const ctaLabel = view === "keys" ? "Nova key" : "Nova coleção"
+  const ctaLabel = view === "keys" ? "New key" : "New collection"
   return (
     <aside className="flex w-[260px] shrink-0 flex-col bg-[#0f172a] py-6 text-slate-100">
       <div className="px-6">
@@ -140,7 +140,7 @@ function Sidebar({
             onClick={onDisconnect}
             className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
           >
-            <Lock className="size-4" /> Bloquear
+            <Lock className="size-4" /> Lock
           </button>
         </div>
       </div>
@@ -172,8 +172,8 @@ function AddKeyForm({ onDone, onCancel }: { onDone: () => void; onCancel: () => 
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="key-alias">Nome</Label>
-          <Input id="key-alias" autoFocus value={alias} onChange={(e) => setAlias(e.target.value)} placeholder="ex: produção" />
+          <Label htmlFor="key-alias">Name</Label>
+          <Input id="key-alias" autoFocus value={alias} onChange={(e) => setAlias(e.target.value)} placeholder="e.g. production" />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="key-value">Key</Label>
@@ -183,10 +183,10 @@ function AddKeyForm({ onDone, onCancel }: { onDone: () => void; onCancel: () => 
       {add.isError && <p className="text-sm text-destructive">{(add.error as Error).message}</p>}
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={!alias.trim() || !key.trim() || add.isPending}>
-          {add.isPending ? "Validando…" : "Adicionar"}
+          {add.isPending ? "Validating…" : "Add"}
         </Button>
         <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
-          Cancelar
+          Cancel
         </Button>
       </div>
     </form>
@@ -216,7 +216,7 @@ function KeyRow({
           <span className="flex items-center gap-2">
             <span className="truncate text-sm font-medium">{alias}</span>
             {active && (
-              <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100">Ativa</Badge>
+              <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100">Active</Badge>
             )}
           </span>
           <span className="block truncate font-mono text-xs text-muted-foreground">{maskKey(keyValue)}</span>
@@ -226,7 +226,7 @@ function KeyRow({
         <button
           onClick={onRemove}
           className="rounded-md p-1.5 text-muted-foreground opacity-0 transition-opacity hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
-          aria-label={`Remover key ${alias}`}
+          aria-label={`Remove key ${alias}`}
         >
           <X className="size-4" />
         </button>
@@ -261,7 +261,7 @@ function KeysView({
     <>
       <TopBar title={<h2 className="text-lg font-semibold">Keys</h2>}>
         <Button size="sm" onClick={() => setAdding(true)}>
-          <Plus className="size-4" /> Nova key
+          <Plus className="size-4" /> New key
         </Button>
       </TopBar>
       <div className="flex-1 overflow-auto p-6">
@@ -327,19 +327,19 @@ function CollectionsView({
               <Input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Buscar coleção ou digitar novo nome…"
+                placeholder="Search collection or type a new name…"
                 className="pl-9"
               />
             </div>
             <Button type="submit" disabled={!q.trim()}>
-              <Plus className="size-4" /> Abrir
+              <Plus className="size-4" /> Open
             </Button>
           </form>
 
-          {collectionsQuery.isLoading && <p className="text-sm text-muted-foreground">Carregando…</p>}
+          {collectionsQuery.isLoading && <p className="text-sm text-muted-foreground">Loading…</p>}
           {filtered.length === 0 && !collectionsQuery.isLoading && (
             <p className="text-sm text-muted-foreground">
-              Nenhuma coleção. Digite um nome acima e clique em Abrir para criar.
+              No collections. Type a name above and click Open to create one.
             </p>
           )}
           {filtered.length > 0 && (
@@ -356,7 +356,7 @@ function CollectionsView({
                     <button
                       onClick={() => onForget(name)}
                       className="rounded-md p-1.5 text-muted-foreground opacity-0 transition-opacity hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
-                      aria-label={`Remover ${name} dos recentes`}
+                      aria-label={`Remove ${name} from recents`}
                     >
                       <X className="size-4" />
                     </button>
@@ -402,7 +402,7 @@ function RecordsView({
   })
 
   const onDelete = (rec: BucketRecord) => {
-    if (confirm(`Deletar ${collection}/${rec.id}?`)) del.mutate(rec)
+    if (confirm(`Delete ${collection}/${rec.id}?`)) del.mutate(rec)
   }
 
   return (
@@ -410,7 +410,7 @@ function RecordsView({
       <TopBar
         title={
           <>
-            <Button variant="ghost" size="icon-sm" onClick={onBack} aria-label="Voltar">
+            <Button variant="ghost" size="icon-sm" onClick={onBack} aria-label="Back">
               <ChevronLeft />
             </Button>
             <h2 className="text-lg font-semibold">
@@ -420,7 +420,7 @@ function RecordsView({
           </>
         }
       >
-        <Button variant="secondary" size="icon" onClick={() => query.refetch()} aria-label="Recarregar">
+        <Button variant="secondary" size="icon" onClick={() => query.refetch()} aria-label="Reload">
           <RefreshCw />
         </Button>
       </TopBar>
@@ -428,20 +428,20 @@ function RecordsView({
       <div className="flex flex-1 flex-col gap-6 overflow-auto p-6">
         <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card p-4 shadow-sm">
           <div className="space-y-1.5">
-            <Label htmlFor="filter-field">Filtrar campo</Label>
-            <Input id="filter-field" className="w-40" value={field} onChange={(e) => setField(e.target.value)} placeholder="campo" />
+            <Label htmlFor="filter-field">Filter field</Label>
+            <Input id="filter-field" className="w-40" value={field} onChange={(e) => setField(e.target.value)} placeholder="field" />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="filter-value">Valor</Label>
-            <Input id="filter-value" className="w-40" value={value} onChange={(e) => setValue(e.target.value)} placeholder="valor" />
+            <Label htmlFor="filter-value">Value</Label>
+            <Input id="filter-value" className="w-40" value={value} onChange={(e) => setValue(e.target.value)} placeholder="value" />
           </div>
           <Button className="ml-auto" onClick={onNew}>
-            <Plus className="size-4" /> Novo registro
+            <Plus className="size-4" /> New record
           </Button>
         </div>
 
         <div className="flex-1 overflow-auto rounded-xl border bg-card shadow-sm">
-          {query.isLoading && <p className="p-6 text-sm text-muted-foreground">Carregando…</p>}
+          {query.isLoading && <p className="p-6 text-sm text-muted-foreground">Loading…</p>}
           {query.isError && <p className="p-6 text-sm text-destructive">{(query.error as Error).message}</p>}
           {query.data && <RecordsTable records={query.data} onEdit={onEdit} onDelete={onDelete} />}
         </div>
@@ -475,7 +475,7 @@ export function Manager({ conn, onConnChange, onDisconnect }: ManagerProps) {
 
   const onCta = () => {
     if (view === "keys") setKeyAdding(true)
-    else setCollection("") // volta pra lista onde o input de nova coleção fica
+    else setCollection("") // back to the list where the new-collection input lives
   }
 
   return (
