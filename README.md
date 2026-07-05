@@ -9,7 +9,7 @@ records.
 ## Stack
 
 React + Vite + TypeScript, TanStack Query (data/cache) and TanStack Table
-(grid), Tailwind v4 with shadcn/8-bit style components, and Tauri to package it
+(grid), Tailwind v4 with shadcn-style components, and Tauri to package it
 as a desktop app.
 
 ## How it works
