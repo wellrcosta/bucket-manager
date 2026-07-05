@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+src-tauri
+.git
+.github
+*.local
+.env
+.env.*
+npm-debug.log*
+pnpm-debug.log*
